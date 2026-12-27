@@ -12,10 +12,18 @@ use App\Model\User\UnitHierarchy;
  */
 class MailAccounts
 {
+    /** Units below a troop (patrols) cannot own an account; they send from what their troop shares. */
+    private const array UNIT_TYPES_WITHOUT_ACCOUNTS = ['druzina'];
+
     public function __construct(
         private readonly GoogleOAuthRepository $accounts,
         private readonly UnitHierarchy $units,
     ) {
+    }
+
+    public static function canOwnAccounts(string $unitTypeId): bool
+    {
+        return ! \in_array($unitTypeId, self::UNIT_TYPES_WITHOUT_ACCOUNTS, true);
     }
 
     /**

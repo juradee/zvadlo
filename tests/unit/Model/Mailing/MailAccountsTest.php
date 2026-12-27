@@ -76,4 +76,11 @@ final class MailAccountsTest extends UnitTestCase
 
         self::assertCount(3, $available);
     }
+
+    public function testPatrolsCannotOwnAccounts(): void
+    {
+        self::assertFalse(MailAccounts::canOwnAccounts('druzina'));
+        self::assertTrue(MailAccounts::canOwnAccounts('oddil'));
+        self::assertTrue(MailAccounts::canOwnAccounts('stredisko'));
+    }
 }

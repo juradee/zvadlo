@@ -10,7 +10,6 @@ use App\Model\Mailing\GoogleAccounts;
 use App\Model\Mailing\GoogleOAuth;
 use App\Model\Mailing\GoogleOAuthRepository;
 use App\Model\Mailing\MailAccounts;
-use App\Model\Mailing\SenderDomains;
 use App\Model\Mailing\TemplateRenderer;
 use App\Model\Mailing\UnitEmailTemplateRepository;
 use App\Model\Unit\UnitSettingsRepository;
@@ -34,7 +33,6 @@ final class SettingsPresenter extends SecuredPresenter
         private readonly GoogleOAuthRepository $accounts,
         private readonly GoogleAccounts $google,
         private readonly MailAccounts $mailAccounts,
-        private readonly SenderDomains $senderDomains,
         private readonly UnitHierarchy $units,
         private readonly FormFactory $forms,
     ) {
@@ -67,19 +65,13 @@ final class SettingsPresenter extends SecuredPresenter
         }
 
         $unit = $access->edit[$unitId];
-        $canOwnAccounts = SenderDomains::canOwnAccounts($unit->typeId);
-        $googleConfigured = $this->google->isConfigured();
         $this->template->unit = $unit;
         $this->template->units = $access->edit;
         $this->template->settings = $this->settings->get($unitId);
         $this->template->accounts = $this->accounts->findByUnits([$unitId]);
         $this->template->sharedAccounts = array_filter($this->mailAccounts->availableFor($unitId), static fn (GoogleOAuth $account): bool => $account->getUnitId() !== $unitId);
-        $this->template->canOwnAccounts = $canOwnAccounts;
-        $this->template->googleConfigured = $googleConfigured;
-        // Read from skautIS on every visit, never cached; only where an account can be connected.
-        $this->template->allowedDomains = $googleConfigured && $canOwnAccounts
-            ? $this->senderDomains->allowedFor($unitId, $this->currentUser->getUser()->personId)
-            : [];
+        $this->template->canOwnAccounts = MailAccounts::canOwnAccounts($unit->typeId);
+        $this->template->googleConfigured = $this->google->isConfigured();
         $this->template->templates = $templates;
         $this->template->symbols = TemplateRenderer::SYMBOLS;
     }

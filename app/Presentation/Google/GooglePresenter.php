@@ -6,7 +6,7 @@ namespace App\Presentation\Google;
 
 use App\Model\Mailing\GoogleAccounts;
 use App\Model\Mailing\GoogleConnectException;
-use App\Model\Mailing\SenderDomains;
+use App\Model\Mailing\MailAccounts;
 use App\Presentation\SecuredPresenter;
 use Nette\Utils\Random;
 use Throwable;
@@ -20,7 +20,6 @@ final class GooglePresenter extends SecuredPresenter
 {
     public function __construct(
         private readonly GoogleAccounts $google,
-        private readonly SenderDomains $senderDomains,
         private readonly ILogger $logger,
     ) {
         parent::__construct();
@@ -36,7 +35,7 @@ final class GooglePresenter extends SecuredPresenter
             $this->redirect(':Unit:Settings:default', ['jednotka' => $jednotka]);
         }
         $unit = $this->currentUser->getAccess()->edit[$jednotka];
-        if (! SenderDomains::canOwnAccounts($unit->typeId)) {
+        if (! MailAccounts::canOwnAccounts($unit->typeId)) {
             $this->flashMessage('Gmail účet propojuje oddíl nebo vyšší jednotka a může ho povolit podřízeným jednotkám.', 'warning');
             $this->redirect(':Unit:Settings:default', ['jednotka' => $jednotka]);
         }
@@ -70,8 +69,7 @@ final class GooglePresenter extends SecuredPresenter
         }
 
         try {
-            $allowedDomains = $this->senderDomains->allowedFor($unitId, $this->currentUser->getUser()->personId);
-            $account = $this->google->connect($unitId, $code, $allowedDomains);
+            $account = $this->google->connect($unitId, $code);
             $this->flashMessage(\sprintf('Účet %s je propojený.', $account->getEmail()), 'success');
         } catch (GoogleConnectException $exception) {
             $this->flashMessage('Propojení se nezdařilo: '.$exception->getMessage(), 'danger');

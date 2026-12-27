@@ -40,7 +40,6 @@
                 {elseif $googleConfigured}
                     <a n:href=":Google:oauth jednotka => $unit->id" class="btn btn-outline-primary" data-test="connect-google">Propojit Gmail účet</a>
                     <div class="form-text">Přesměrujeme vás na Google; Zvadlo dostane právo odesílat e-maily z vybraného účtu a zná jeho adresu, nic víc.</div>
-                    <div class="form-text" data-test="allowed-domains">Lze propojit jen účet z domén: {implode(', ', $allowedDomains)} (skautské domény a domény jednotky ve skautISu).</div>
                 {else}
                     <div class="alert alert-warning mb-0" data-test="google-not-configured">Propojení s Googlem není v tomto prostředí nastavené (chybí soubor s přihlašovacími údaji aplikace).</div>
                 {/if}
