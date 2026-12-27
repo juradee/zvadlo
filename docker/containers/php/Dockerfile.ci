@@ -1,6 +1,6 @@
 # CI image: the development image with the source code baked in, so that nothing
 # is written back to the checkout by root inside the container.
-ARG PHP_VERSION=8.4
+ARG PHP_VERSION=8.5
 FROM php:${PHP_VERSION}-fpm-alpine
 
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/

@@ -4,7 +4,7 @@ SHELL := /bin/bash
 -include make.local
 
 DOCKER_ROOTLESS ?= 0
-PHP ?= 8.4
+PHP ?= 8.5
 export PHP_VERSION = $(PHP)
 
 # Docker socket for Traefik, taken from the active context (works for rootless and rootful Docker).
@@ -60,7 +60,7 @@ endef
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*## ' Makefile | awk -F ':[^#]*## ' '{printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
-	@echo "  PHP=8.4|8.5 selects the PHP version (default 8.4), TEST=... narrows a test run"
+	@echo "  PHP=... selects the PHP version (default 8.5), TEST=... narrows a test run"
 
 build: ## Build the images
 	$(COMPOSE) build php php-test

@@ -113,7 +113,3 @@ i online přes `?offline=1`. `make check-types` zkontroluje TypeScript aplikace 
 - `make audit` zkontroluje známé zranitelnosti závislostí (potřebuje síť).
 
 Nasazení na servery popisuje [nasazeni.md](nasazeni.md).
-
-## PHP 8.5
-
-`make build PHP=8.5` sestaví obrazy s PHP 8.5; `make ci PHP=8.5` pustí totéž co CI na druhé verzi.

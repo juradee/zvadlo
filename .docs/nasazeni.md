@@ -6,7 +6,7 @@ a `production`; proměnné a tajemství žijí tam, nikdy v repozitáři.
 
 ## Před prvním nasazením
 
-1. **Hosting**: PHP 8.4 (nebo 8.5) pro web i CLI s rozšířeními `intl`, `soap`, `pdo_mysql`, `json`; MariaDB
+1. **Hosting**: PHP 8.5 pro web i CLI s rozšířeními `intl`, `soap`, `pdo_mysql`, `json`; MariaDB
    (vývoj a CI běží na 11.4, jinou verzi je třeba vyzkoušet); SSH přístup pro deploy účet s `rsync`; možnost
    nasměrovat document root symlinkem na `current/www`; cron po minutě; funkční `sendmail` pro systémovou poštu
    z `SYSTEM_EMAIL` (výchozí `noreply@<doména>`); HTTPS na doméně z `APP_BASE_URL`.
@@ -32,7 +32,7 @@ a `production`; proměnné a tajemství žijí tam, nikdy v repozitáři.
 
 ## Průběh nasazení
 
-1. `push` do `master` nebo do větve `beta/**` spustí workflow `main.yml`: kontroly (PHP 8.4 a 8.5), akceptační
+1. `push` do `master` nebo do větve `beta/**` spustí workflow `main.yml`: kontroly (PHP 8.5), akceptační
    testy a job `build`, který udělá `composer install --no-dev --classmap-authoritative`,
    sestaví assety Vite a zabalí release bez testů, dockeru a dokumentace.
 2. `deploy-beta` (větve `beta/**`, jen s `DEPLOY_BETA=true`), `deploy-test` (`master`, jen s `DEPLOY_TEST=true`)
@@ -60,7 +60,7 @@ Proměnné environmentu (`vars`):
 |---|---|
 | `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH` | SSH cíl a kořen nasazení (`releases/`, `shared/`, `current`) |
 | `DEPLOY_PREPARE_PORT` | volitelný port pro krátké SSH spojení, které zpřístupní `DEPLOY_PORT` |
-| `DEPLOY_PHP_BIN` | cesta k PHP CLI na hostingu (např. `/usr/bin/php8.4`) |
+| `DEPLOY_PHP_BIN` | cesta k PHP CLI na hostingu (např. `/usr/bin/php8.5`) |
 | `DEPLOY_WEB_ROOT` | kam hosting ukazuje jako document root; symlink na `current/www` (výchozí `DEPLOY_PATH/www`) |
 | `DEPLOY_KNOWN_HOSTS` | řádek `known_hosts` pro `DEPLOY_PORT` (`ssh-keyscan -p <port> <host>`), aby se ověřoval otisk |
 | `DEPLOY_PREPARE_KNOWN_HOSTS` | řádek `known_hosts` pro `DEPLOY_PREPARE_PORT` (`ssh-keyscan -p <port> <host>`); povinný, když je přípravný port nastavený |

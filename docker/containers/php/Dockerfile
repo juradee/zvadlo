@@ -1,5 +1,5 @@
 # Development image: PHP-FPM with the extensions the app needs plus Composer for CLI use.
-ARG PHP_VERSION=8.4
+ARG PHP_VERSION=8.5
 FROM php:${PHP_VERSION}-fpm-alpine
 
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/

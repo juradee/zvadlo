@@ -931,7 +931,7 @@ skautIS). Otevřené body jsou označené *(ověřit)*.
 | 10 | Vzhled | čistý Bootstrap 5 s malým vlastním tématem, bez Tableru |
 | 11 | Knihovna skautIS | jádro **`skaut/skautis` 3.1** (vzniklo ve forku `webwingscz/Skautis`, název z větve 3.x, plně PHP 8.4+; od 7. 10. 2026 vydané upstream jako v3.1.0) a Nette napojení **`skaut/skautis-nette` 3.1** (SkautisNette 3.1, vzniklo jako interní balíček Zvadla a šlo upstream; namespace `Skaut\SkautisNette`); obojí přes composer `vcs` z GitHubu, dokud nejsou na Packagistu (viz níže a plán) |
 | 12 | Frontend nástroje | **npm** (součást Node, `package-lock.json`, `npm ci`); Node **24 LTS**, přechod na 26 po 28. 10. 2026, kdy se stane Active LTS |
-| 13 | Verze PHP | minimum **8.4**, kód a všechny knihovny musí běžet i na **8.5**; CI testuje obě verze; na 8.5 se přejde, jakmile to hosting dovolí |
+| 13 | Verze PHP | minimum **8.5**, CI testuje jen ji; podpora 8.4 skončila 27. 12. 2026 |
 | 14 | Mobil a PWA | všechny obrazovky mobile-first (rodiče vyplňují na telefonu); PWA pro vedoucí jako samostatná fáze po MVP (viz 15) |
 | 15 | Dlouhé operace | čtení ze skautISu vždy synchronně, u většího objemu donačtení AJAXem po dávkách; do fronty v databázi jdou jen úlohy zadané uživatelem (rozeslání pozvánek, propsání účastníků), které mohou trvat déle než 30 s (viz 12) |
 | 16 | Návrh databáze | třetí normální forma; JSON jen pro neprůhledné dokumenty, které se nefiltrují (viz 13) |

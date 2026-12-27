@@ -17,7 +17,7 @@ funkční, otestovaná a nasaditelná aplikace. Fáze na sebe navazují; uvnitř
   dokumentací v `.docs/`.
 - **Mobile-first.** Každá obrazovka se dělá nejdřív pro telefon (390 px), pak pro desktop. Veřejné stránky
   mají akceptační test i v mobilním viewportu. PWA je samostatná fáze 8, ne podmínka MVP.
-- **PHP 8.5 ready od prvního commitu.** Žádná závislost s horní hranicí pod 8.5, CI matice 8.4 + 8.5.
+- **PHP 8.5.** Žádná závislost s horní hranicí pod 8.5, CI běží na 8.5.
 - **Čtení ze skautISu synchronně, úlohy uživatele do fronty.** Čtení ze skautISu běží v požadavku, u většího
   objemu se donačítá AJAXem po dávkách. Úlohy zadané uživatelem, které mohou trvat déle než 30 s (rozeslání
   pozvánek, propsání účastníků), jdou do fronty v databázi (`task`) zpracovávané konzolovým příkazem
@@ -29,7 +29,7 @@ funkční, otestovaná a nasaditelná aplikace. Fáze na sebe navazují; uvnitř
 
 | Oblast | Volba | Poznámka |
 |---|---|---|
-| PHP | **8.4** v Dockeru a na hostingu, kód i knihovny musí běžet na **8.5** | `composer.json`: `"php": "^8.4"`; CI matice 8.4 + 8.5; oficiální obrazy `php:8.4-fpm` / `php:8.5-fpm` s `install-php-extensions`, ne `thecodingmachine` |
+| PHP | **8.5** v Dockeru, v CI i na hostingu | `composer.json`: `"php": "^8.5"`; oficiální obraz `php:8.5-fpm` s `install-php-extensions`, ne `thecodingmachine` |
 | Framework | Nette Application **3.3** (PHP 8.3–8.5) s `nette/utils` 4, `forms`, `security`, `http`, `mail`, `caching`, `di`, `bootstrap`; Latte **3.1**; Tracy 2.10+ | žádná závislost nesmí stahovat `nette/utils` 3 |
 | ORM | `nettrine/orm` ^0.10, `nettrine/dbal`, `nettrine/migrations`, `nettrine/fixtures`; Doctrine ORM 3 + DBAL 4, mapování atributy | bez ručně sestaveného EntityManageru |
 | DB | MariaDB 11 LTS, `utf8mb4_czech_ci` | h.skauting má MySQL 8; MariaDB je požadavek zadání |
@@ -120,7 +120,7 @@ rs/
 ### Docker a Makefile
 
 Služby: `traefik` (dev doména z proměnné `DEV_HOST`, zatím `moje-zvadlo.cz` → nginx), `php` (oficiální
-`php:8.4-fpm` + Composer), `php-test` (`APP_ENV=ci`, stejný obraz; proměnná `PHP_VERSION` přepne na 8.5),
+`php:8.5-fpm` + Composer), `php-test` (`APP_ENV=ci`, stejný obraz; verzi určuje proměnná `PHP_VERSION`),
 `node` (`node:24`, jen pro `npm` a Vite; na hostiteli Node není), `nginx`, `mariadb`, `mariadb-test` (tmpfs),
 `mailpit` (UI `mail.localhost`), `selenium`, `adminer`.
 Dokud Zvadlo sdílí doménu a AppID s h.skautingem, nemohou oba stacky běžet na portu 80 zároveň; skautIS
@@ -136,9 +136,8 @@ aby vývojář nepřepínal hlavu.
 `main.yml`: na PR a push do `master` a `beta/**`.
 
 1. `workdir`: composer install, `yarn build`, tarball.
-2. `quick-checks`: cs (dry-run), phpstan, latte-lint, validace mapování migrací; `composer install` a phpstan
-   běží v matici **PHP 8.4 a 8.5**, aby se každá závislost bez podpory 8.5 objevila hned.
-3. `tests`: matice `unit`, `integration` (obě na PHP 8.4 i 8.5), `acceptance` (8.4, headless, falešný skautIS,
+2. `quick-checks`: cs (dry-run), phpstan, latte-lint, validace mapování migrací; vše na **PHP 8.5**.
+3. `tests`: matice `unit`, `integration`, `acceptance` (headless, falešný skautIS,
    bez tajemství, desktop i mobilní viewport).
 4. `deploy-beta` (větve `beta/**`), `deploy-test` (`master`), `deploy-prod` (`master`, GitHub environment se schválením).
 
@@ -367,7 +366,7 @@ Po fázi 3 je systém použitelný pro první jednotku (MVP).
 | Sdílený hosting bez SSH migrací | složitější deploy | převzít osvědčený postup h.skautingu (`db_fix.php`, ověření release přes HTTP) beze změn |
 | Hádání osobních odkazů | únik údajů dítěte | 256bitové tokeny, hash v DB, datum narození, blokace, 404 |
 | Jádro skautIS 3.1 a balíček napojení | fáze 0 nemá přihlášení | podprojekt před fází 0, CI jádra na PHP 8.4 + 8.5, testy balíčku, kouřový test proti testovacímu skautISu |
-| Knihovna bez podpory PHP 8.5 | zablokovaná migrace | CI matice 8.4 + 8.5 od fáze 0; při výběru knihovny se kontroluje horní hranice `php` |
+| Knihovna bez podpory PHP 8.5 | zablokovaná migrace | CI na 8.5; při výběru knihovny se kontroluje horní hranice `php` |
 | Hosting bez cronu po minutě | fronta se nezpracuje | plánovač h.skautingu na stejném hostingu běží; záložně HTTP endpoint `scheduler:run` s tokenem volaný externím cronem |
 
 ## Co je potřeba od zadavatele
@@ -382,7 +381,7 @@ Průběžně:
 3. Potvrzení stavu tábora, ve kterém lze přidávat účastníky (do fáze 5).
 4. Repozitář `github.com/juradee/zvadlo`, jemnozrnný token s právem Issues pro hlášení problémů (do fáze 6),
    GitHub environments `beta`, `test`, `production` s proměnnými a tajemstvími pro deploy (do fáze 7).
-5. Potvrzení, jakou verzi PHP hosting nabízí (8.4, nebo už 8.5), do fáze 7; Deployer nastaví `bin/php` podle toho.
+5. Potvrzení, že hosting nabízí PHP 8.5 pro web i CLI, do fáze 7; Deployer nastaví `bin/php` podle toho.
 6. Fork jádra `webwingscz/Skautis` je naklonovaný ve složce `Skautis` (checkout `2.x`, práce jde z větve `3.x`);
    fork `SkautisNette` se zatím nepoužije. Po dokončení balíčku rozhodnutí, zda ho vydat jako nový, nebo
    z něj udělat SkautisNette 3.1.

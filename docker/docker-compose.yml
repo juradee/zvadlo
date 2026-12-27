@@ -7,7 +7,7 @@ x-php: &php
     build:
         context: ./containers/php
         args:
-            PHP_VERSION: ${PHP_VERSION:-8.4}
+            PHP_VERSION: ${PHP_VERSION:-8.5}
     command: ["php-fpm", "-R"]
     working_dir: /app
     volumes:
